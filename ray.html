@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="ray.css">
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">Trips</a>
+
+    <!-- Menu icon (button for accessibility) -->
+    <div class="menu-icon" id="menuIcon" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-label="Open menu">
+      <!-- hamburger -->
+      <span aria-hidden="true">☰</span>
+
+      <!-- the dropdown nav menu (hidden until hover / focus-within / .open) -->
+      <nav class="nav-menu" role="menu" aria-label="Main navigation">
+        <ul>
+          <li role="none"><a role="menuitem" href="#">About</a></li>
+          <li role="none"><a role="menuitem" href="#">Destination</a></li>
+          <li role="none"><a role="menuitem" href="#">Tour</a></li>
+          <li role="none"><a role="menuitem" href="#">Package</a></li>
+          <li role="none"><a role="menuitem" href="#">Contact us</a></li>
+          <li role="none"><button type="button" role="menuitem">Book Trip</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="image">
+    <img src="vactionI.jpg" alt="vacation picture" class="imgI" loading="eager">
+    <div class="child">
+      <ul class="lay-outs">
+        <li class="list">
+          <h4>Location</h4>
+          <p>Add classifications</p>
+        </li>
+
+        <li class="list">
+          <h4>Check-In</h4>
+          <p>Add check-in date</p>
+        </li>
+
+        <li class="list">
+          <h4>Check-Out</h4>
+          <p>Add check-out date</p>
+        </li>
+
+        <li class="list">
+          <h4>Guests</h4>
+          <p>Add guests</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- small JS fallback for touch devices: toggle .open on tap/click -->
+  <script>
+    (function(){
+      const menuIcon = document.getElementById('menuIcon');
+      // toggle on click (useful for touch devices)
+      menuIcon.addEventListener('click', function(e){
+        // toggle open class
+        this.classList.toggle('open');
+        const expanded = this.classList.contains('open');
+        this.setAttribute('aria-expanded', expanded);
+      });
+
+      // close menu if user clicks outside
+      document.addEventListener('click', function(e){
+        if (!menuIcon.contains(e.target)) {
+          if (menuIcon.classList.contains('open')) {
+            menuIcon.classList.remove('open');
+            menuIcon.setAttribute('aria-expanded','false');
+          }
+        }
+      });
+
+      // also allow Esc key to close menu
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') {
+          if (menuIcon.classList.contains('open')) {
+            menuIcon.classList.remove('open');
+            menuIcon.setAttribute('aria-expanded','false');
+            menuIcon.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <!-----the text sections-->
+  <div class="content">
+    <h3>Popular Destination You'll love </h3>
+    <p>there are so many places you have to visit, either for vaction or for staying,<br>there are nice resorts centers to visit</p>
+  </div>
+
+  <div class="container-layout">
+    <img src="vacationII.jpg" alt="" width="300px" loading="lazy">
+    <img src="vactionIV.jpg" alt="" width="300px" loading="lazy">
+    <img src="stars.jpg" alt="" width="300px" loading="lazy">
+    <img src="vactionIII.jpg" alt="" width="300px" loading="lazy">
+    <img src="mountains.jpg" alt="" width="300px" loading="lazy">
+    <img src="vacationVI.jpg" alt="300px" loading="lazy">
+  </div>
+
+  <div class="reviews">
+    <h3>Reviews on, vacations we had planned </h3>
+    <p>We have planned many vactions, <br> each of them with an unforgetable exprience.</p>
+  </div>
+
+  <section class="snd-sec">
+    <div class="main-contianer">
+      <div class="container">
+        <img src="stars.jpg" alt="#" loading="lazy" width="200px" class="myImg">
+        <p class="pp">I love te trip you planed for me last time. <br><span>⭐⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container" id>
+        <img src="airplanewing.jpg" alt="#" loading="lazy" width="200px" class="myImg">
+        <p class="pp">The trip you planed for me last time,was mind blowing <br><span>⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container">
+        <img src="vacationVI.jpg" alt="#" loading="lazy" width="200px" class="myImg">
+        <p class="pp">I love te trip you planed for me so much. <br><span>⭐⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container">
+        <img src="vactionIV.jpg" alt="#" loading="lazy" width="200px" class="myImg">
+        <p class="pp">Can't wait to plan my next trip <br><span>⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container">
+        <img src="vacationII.jpg" alt="#" loading="lazy" width="150px" class="myImg">
+        <p class="pp">The trip you planed, was tripping <br><span>⭐⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container">
+        <img src="mountains.jpg" alt="user profile" loading="lazy" width="200px" class="myImg">
+        <p class="pp">The trip was amazing, fun & wonderful <br><span>⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container">
+        <img src="vactionIII.jpg" alt="#" loading="lazy" width="200px" class="myImg">
+        <p class="pp">I had so much fun, during the last trip <br><span>⭐⭐⭐⭐</span></p>
+      </div>
+
+      <div class="container">
+        <img src="vactionI.jpg" alt="#" loading="eager" width="200px" class="myImg">
+        <p class="pp">Wohoo, what a fantabulus trip i had <br><span>⭐⭐⭐⭐⭐</span></p>
+      </div>
+  </section>
+
+  <div class="booking">
+    <img src="airplanewing.jpg" alt="picture" loading="lazy" class="booking-img">
+    <div class="first-child">
+      <p class="booking-page">Book your dream trip today. with unbeliveable deals, smooth booking <br> and 24/7 support. start your journry the smart way, with <strong>fly ORA</strong> </p>
+      <button class="bbtn">Book Now</button>
+    </div>
+  </div>
+</body>
+</html>

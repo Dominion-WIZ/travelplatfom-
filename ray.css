@@ -1,0 +1,507 @@
+  /* ====== base ====== */
+ *{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    list-style: none;
+}
+html,body{
+    height:100%
+}
+body{
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+/* ====== header layout ====== */
+header{
+    padding:20px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+}
+
+.logo{
+    font-family:"Playwrite DE SAS", cursive;
+    font-weight:800;
+    font-size:1.7rem;
+    color:yellowgreen;
+    position:relative;
+}
+.logo::after{
+    content:'';
+    background:linear-gradient(yellowgreen,yellow);
+    height:4px;
+    border-radius:100px;
+    width:100%;
+    position:absolute;
+    left:0;
+    bottom: -1px;
+    transition:0.25s;
+}
+.logo:hover::after{
+    width:0;
+}
+
+/* ====== menu icon wrapper ====== */
+/* make the icon area comfortably large so hover works reliably */
+.menu-icon{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:48px;
+    height:48px;
+    font-size:24px;
+    color:yellowgreen;
+    cursor:pointer;
+    user-select:none;
+    border-radius:8px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+    /* small visible focus ring for keyboard users */
+.menu-icon:focus-within,.menu-icon:focus{
+      outline:3px solid rgba(158, 205, 64, 0.15);
+      outline-offset:3px;
+}
+
+/* ====== dropdown menu (hidden by default) ====== */
+.nav-menu{
+    position:absolute;
+    right:0;
+    top:calc(100% + 10px);
+    min-width:220px;
+    filter: brightness(1px);
+    background:black;
+    list-style: none;
+    border-radius:10px;
+    box-shadow:0 8px 28px rgba(0,0,0,0.12);
+    padding:12px;
+    z-index:999;
+    opacity:0;
+    transform:translateY(-6px) scale(.98);
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+}
+
+/* show menu on hover or when the wrapper has focus-within */
+.menu-icon:hover .nav-menu,
+.menu-icon:focus-within .nav-menu,
+.menu-icon.open .nav-menu {
+      opacity:1;
+      transform:translateY(0) scale(1);
+      pointer-events:auto;
+ }
+
+/* list styles inside dropdown */
+.nav-menu ul{display:flex;flex-direction:column;gap:8px}
+.nav-menu a{
+    color:yellowgreen;
+    font-size:0.98rem;
+    text-decoration:none;
+    padding:6px 8px;
+    border-radius:6px;
+    display:inline-block;
+    transition:background .15s,color .15s;
+}
+.nav-menu a:hover{
+    background:linear-gradient(yellowgreen,yellow);
+    color:#000;
+}
+
+.nav-menu button{
+    width:100%;
+    padding:8px;
+    border-radius:6px;
+    border:none;
+    background:linear-gradient(yellowgreen,yellow);
+    color:#000;cursor:pointer;font-weight:600;
+}
+.nav-menu button:hover{
+    background:#373737;
+    color:#fff;
+}
+/* ====== image and floating child box ====== */
+.image{ 
+    position:relative;
+    padding:4px;
+}
+.imgI{
+    width:100%;
+    height:60vh;
+    object-fit:cover;
+    border-radius:4rem;
+    display:block;
+}
+
+.child{
+    position:absolute;
+    bottom: 10px;
+    left:50%;
+    transform:translateX(-50%);
+    width: 80%;
+    text-decoration: none;
+    max-width:1000px;
+    background:linear-gradient(yellowgreen,yellow);
+    border-radius:15px;padding:25px;
+    z-index:2;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+.lay-outs{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:nowrap;
+    text-decoration: none;
+    gap:15px;
+    width:100%;
+    text-align:center;
+}
+.list{
+    flex:1 1 calc(25% - 10px);
+    min-width:130px;
+}
+.list h4{
+    font-size:1rem;
+    margin-bottom:5px;
+}
+.list p{
+    font-size:.9rem;
+}
+.content{
+    margin-top: 6rem;
+    text-align: center;
+    color: yellowgreen;
+    font-weight: bold;
+    font-size: medium;
+    font-family:"Playwrite DE SAS", cursive;
+    font-size:1.rem;
+    text-shadow: 5px 6px 10px rgba(0,0,0,.1);
+}
+h3{
+    margin-bottom: 5px;
+    font-weight: bolder;
+    font-size: 1.5rem;
+}
+p{
+    font-size: 9px;
+}
+.container-layout{
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    columns: 3 300px;
+    column-gap: 1em;
+    margin-top: 2rem;
+    cursor: pointer;
+    transition: transform 1s;
+}
+.container-layout:hover{
+    transform: translateY(7px);
+}
+img{
+    transform: translateY(-5PX);
+    margin-bottom: 1em;
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+}
+.reviews{
+    text-align: center;
+    margin-top: 3rem;
+    color: yellowgreen;
+    text-shadow: 3px 3px 50px rgba(127, 127, 127, );
+    width: 100%;
+    cursor: pointer;
+}
+.main-contianer{
+   margin-top: 3rem;
+   display: grid;
+   grid-template-rows: repeat(4, 150px);
+   grid-template-columns: repeat(7, 200px);
+   row-gap: 3.5rem;
+}
+
+.container{
+    padding-top: 3rem;
+    max-width: 150px;
+    width: 300px;
+    border: 2px solid yellowgreen;
+    height: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 1s;
+    margin-bottom: 0;
+}
+.container:hover{
+    transform: translateY(-5px);
+    border: 2px dotted rgba(26, 85, 8, 0.3);
+    background-color: rgba(8, 31, 1, 0.436);
+    color: white;
+}
+
+
+.myImg{
+    border-radius: 100px;
+    width:120PX;
+}
+.pp{
+    font-family:"Playwrite DE SAS", cursive;
+    font-weight:800;
+    font-size:0.6rem;
+    color: yellowgreen;
+    text-shadow:1px 1px 50px#828282;
+}
+.pp:hover{
+    color: white;
+}
+.booking{
+    margin-top: -90px;
+    position:relative;
+    padding:4px;
+}
+.booking-img{
+    border-radius: 3rem;
+    width:100%;
+    height:50vh;
+    object-fit:cover;
+    border-radius:4rem;
+    display:block;
+    left: 0;
+}
+.first-child{
+    position: absolute;
+    bottom: 0px;
+    left:9%;
+    right: 0;
+    top: 170px;
+    text-align: center;
+}
+.booking-page{
+    color: slategray;
+    margin-right: 40px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    text-shadow: 4px 4px 10px #828282;
+    line-height: 18px;
+    margin-bottom: 5px;
+}
+.bbtn{
+    background-color: rgba(41, 116, 255, 0.822);
+    border: none;
+    border-radius: 3px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: white;
+    margin-top: 0.4rem;
+    margin-right: 15px;
+    text-align: center;
+    transition: transform 0.15s;
+}
+.bbtn:hover{
+    opacity: 0.95;
+}
+.bbtn:active{
+    opacity: 0.8;
+    transform: translateY(-3px);
+}
+/*for the reviews*/
+@media(max-width:1299px){
+    .main-contianer{
+        grid-template-columns: repeat(5, 250px);
+        grid-template-rows: repeat(4, 150px);
+        margin-left: 3.5rem;
+        row-gap: 3.5rem;
+    }
+}
+@media(max-width:1050px){
+ .main-contianer{
+        grid-template-columns: repeat(5, 250px);
+        grid-template-rows: repeat(4, 150px);
+        margin-left: 3.5rem;
+        row-gap: 3.5rem;
+    }
+}
+
+@media(max-width:900px){
+    .main-contianer{
+        grid-template-columns: repeat(3, 250px);
+        grid-template-rows: repeat(4, 150px);
+        margin-left: 3.5rem;
+        row-gap: 3.5rem;
+    }
+}
+
+
+/*for booking*/
+@media(max-width:699px){
+    .booking-img{
+        margin-top: 35px;
+    }
+    .booking{
+        margin-top: 2rem;
+    }
+}
+@media(max-width:399px){
+     .booking-img{
+        margin-top: 45px;
+    }
+    .booking{
+        margin-top: -15rem;
+        height: 30vh;
+        margin-left: 5px;
+    }
+}
+
+/*for reviews as well*/
+@media(max-width:600px){
+    .main-contianer{
+        grid-template-columns: repeat(2, 210px);
+        grid-template-rows: repeat(4, 200px);
+        column-gap: 1rem;
+        row-gap: 3.5rem;
+        margin-left: 1.25rem
+    }
+}
+@media(max-width:399px){
+     .main-contianer{
+        grid-template-columns: repeat(2, 210px);
+        grid-template-rows: repeat(5, 200px);
+        column-gap: 1rem;
+        row-gap: 3.5rem;
+        margin-left: 0;
+        margin-right: 0;
+        
+    }
+}
+
+ /* ====== responsive part ====== */
+ @media(max-width:1050px){
+     .child{
+        width:90%;
+        padding:20px;
+        bottom:-40px;
+
+    }
+    .list{
+        flex:1 1 calc(50% - 10px);
+    }
+    .imgI{height:52vh;
+    }
+     header{
+        padding:14px 5%;
+    }
+    menu-icon{
+        width:44px;
+        height:44px;
+        font-size:20px;
+    }
+
+    /* on small screens keep nav-menu full-width under the icon for touch */
+    .nav-menu{
+        right:6px;
+        left:auto;
+        min-width:180px;
+    }
+    .child
+    {
+        position:relative;
+        transform:none;
+        width:95%;
+        left: 0;
+        top: -4rem;
+        filter: blur(0.4px);
+        margin:18px auto 0;
+        border-radius:10px;
+        padding:15px;
+
+    }
+    .lay-outs{
+        flex-direction:column;
+        gap:12px;
+    }
+    .list{
+        width:100%;
+        flex:1 1 100%;
+    }
+    .imgI{
+        height:40vh;
+        border-radius:2rem;
+    }
+
+}
+@media (max-width:900px){
+    .child{
+        width:90%;
+        padding:20px;
+        bottom:-40px;
+
+    }
+    .list{
+        flex:1 1 calc(50% - 10px);
+    }
+    .imgI{height:52vh;
+    }
+}
+@media (max-width:600px){
+    header{
+        padding:14px 5%;
+    }
+    menu-icon{
+        width:44px;
+        height:44px;
+        font-size:20px;
+    }
+
+    /* on small screens keep nav-menu full-width under the icon for touch */
+    .nav-menu{
+        right:6px;
+        left:auto;
+        min-width:180px;
+    }
+    .child
+    {
+        position:relative;
+        transform:none;
+        width:95%;
+        left: 0;
+        top: -4rem;
+        filter: blur(0.4px);
+        margin:18px auto 0;
+        border-radius:10px;
+        padding:15px;
+
+    }
+    .lay-outs{
+        flex-direction:column;
+        gap:12px;
+    }
+    .list{
+        width:100%;
+        flex:1 1 100%;
+    }
+    .imgI{
+        height:40vh;
+        border-radius:2rem;
+    }
+}
+
+/* small-screen: keep header items inline (logo left, icon right) */
+@media (max-width:480px){
+    .logo{
+        font-size:1.4rem;
+    }
+}
